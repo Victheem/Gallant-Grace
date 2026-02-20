@@ -1,67 +1,41 @@
-// CMS-ready data models for Gallant Grace Properties
+// Type definitions for real estate application
 
-export type PropertyStatus = 'sale' | 'rent' | 'sold' | 'archived' | 'land';
-
+// Property type definition
 export interface Property {
-  id: string;
-  title: string;
-  location: string;
-  price: number;
-  priceLabel?: string;
-  status: PropertyStatus;
-  type: string;
-  rooms?: number;
-  bathrooms?: number;
-  size?: string;
-  image: string;
-  images?: string[];
-  featured?: boolean;
-  description?: string;
-  createdAt?: string;
-  updatedAt?: string;
+    id: string;
+    title: string;
+    description: string;
+    price: number;
+    location: string;
+    bedrooms: number;
+    bathrooms: number;
+    squareFeet: number;
+    images: string[];
+    agents: Agent[];
 }
 
-export interface Enquiry {
-  id?: string;
-  name: string;
-  email: string;
-  phone: string;
-  message: string;
-  propertyId?: string;
-  propertyTitle?: string;
-  status?: 'new' | 'contacted' | 'closed';
-  createdAt?: string;
+// Agent type definition
+export interface Agent {
+    id: string;
+    name: string;
+    contactNumber: string;
+    email: string;
+    properties: Property[];
 }
 
-export interface PropertyFilter {
-  type?: string;
-  status?: PropertyStatus | 'available' | '';
-  rooms?: string;
-  minPrice?: string;
-  maxPrice?: string;
-  search?: string;
+// User type definition
+export interface User {
+    id: string;
+    username: string;
+    email: string;
+    favorites: Property[];
 }
 
-export interface HeroSlide {
-  id: string;
-  image: string;
-  title: string;
-  subtitle: string;
-}
-
-export interface NavItem {
-  label: string;
-  href: string;
-}
-
-export interface ContactInfo {
-  phone: string;
-  email: string;
-  address: string;
-  whatsapp: string;
-}
-
-export interface CMSConfig {
-  baseUrl: string;
-  apiKey?: string;
+// Filter type definition
+export interface Filter {
+    location?: string;
+    minPrice?: number;
+    maxPrice?: number;
+    bedrooms?: number;
+    bathrooms?: number;
 }
